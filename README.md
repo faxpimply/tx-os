@@ -5,3 +5,5 @@ Requirements:
 -Phone
 -WLAN
 -node.js GET IT HERRE->(https://nodejs.org/en/download)
+How to install?
+-Unpack the 
