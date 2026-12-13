@@ -1,0 +1,5 @@
+{"manifest_version":3,"name":"TX OS Fernbedienung","version":"1.0",
+"background":{"service_worker":"background.js"},
+"permissions":["debugger"],
+"host_permissions":["http://localhost:8080/*"],
+"content_scripts":[{"js":["content.js"],"matches":["http://localhost/*","https://*.youtube.com/*","https://*.netflix.com/*","https://*.primevideo.com/*","https://*.disneyplus.com/*","https://*.twitch.tv/*","https://*.spotify.com/*","https://*.joyn.de/*","https://*.rtl.de/*","https://*.ardmediathek.de/*","https://*.zdf.de/*","https://*.wowtv.de/*","https://tv.apple.com/*"]}]}

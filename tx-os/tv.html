@@ -1,0 +1,45 @@
+<!doctype html><html lang="de"><meta charset="utf-8"><title>TX OS</title>
+<style>
+@property --farbe{syntax:"<color>";inherits:false;initial-value:#14102b}
+body{margin:0;background:#14102b;color:#f4f1ff;font-family:system-ui;padding:4vw;transition:--farbe 1s;background:linear-gradient(var(--farbe),#14102b 60%) fixed #14102b!important;min-height:100vh;box-sizing:border-box}
+h1{font-size:6vw;margin:6vh 0}
+main{position:relative;height:17vw;overflow:hidden}
+a{aspect-ratio:16/9;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.6vw;text-decoration:none;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .35s,filter .35s;box-shadow:0 0 0 0 transparent;filter:brightness(.75)}
+a.on{transform:scale(1.1);box-shadow:0 0 0 4px #fff,0 16px 40px #0008;filter:brightness(1.1)}
+main a{position:absolute;left:50%;top:50%;width:18vw;transition:transform .8s cubic-bezier(.4,0,.2,1),opacity .8s,box-shadow .6s,filter .6s}
+body.raster main{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6vw;height:auto;overflow:visible;max-width:76vw;margin:auto;padding:1.5vw}
+body.raster main a{position:static;width:auto}
+body.ruhe,body.ruhe *{cursor:none!important}
+</style>
+<b>TX OS</b><h1 id="name"></h1><main id="grid"></main>
+<script>
+const apps=[["YouTube","https://www.youtube.com","#c4161c"],["Netflix","https://www.netflix.com","#8c0f16"],["Prime Video","https://www.primevideo.com","#1672b8"],["Disney+","https://www.disneyplus.com","#1b3a8f"],["Twitch","https://www.twitch.tv","#7b3fe4"],["Spotify","https://open.spotify.com","#168a41"],["Joyn","https://www.joyn.de","#3b2b8c"],["RTL+","https://plus.rtl.de","#b4235a"],["ARD Mediathek","https://www.ardmediathek.de","#0b4f8a"],["ZDF","https://www.zdf.de","#c85a0a"],["WOW","https://www.wowtv.de","#4a1f9e"],["Apple TV","https://tv.apple.com","#3c3c44"]];
+let cur=0;
+const cards=apps.map(([n,u,f],i)=>{const a=document.createElement("a");a.textContent=n;a.href=u;a.style.background=f;a.onclick=e=>{if(i!==cur){e.preventDefault();select(i)}};grid.append(a);return a});
+function select(i){cur=(i+apps.length)%apps.length;const n=apps.length;
+  cards.forEach((c,j)=>{
+    const o=((j-cur+n+n/2)%n)-n/2, d=Math.abs(o);
+    c.classList.toggle("on",o===0);
+    if(document.body.classList.contains("raster")){c.style.transform=c.style.opacity=c.style.zIndex=c.style.pointerEvents="";return}
+    c.style.transform=`translate(-50%,-50%) translateX(${o*16}vw) scale(${o===0?1.15:Math.max(.55,.9-d*.12)})`;
+    c.style.opacity=d>2?0:1-d*.25;
+    c.style.zIndex=10-d;
+    c.style.pointerEvents=d>2?"none":"";
+  });document.getElementById("name").textContent=apps[cur][0];document.body.style.setProperty("--farbe",apps[cur][2]+"88");document.getElementById("name").animate([{opacity:0,transform:"translateY(14px)"},{opacity:1,transform:"none"}],{duration:600,easing:"ease-out"})}
+function run(c){
+  const raster=document.body.classList.contains("raster");
+  if(!raster&&c==="down"){document.body.classList.add("raster");select(cur);return}
+  if(raster&&c==="up"&&cur<4){document.body.classList.remove("raster");select(cur);return}
+  if(raster&&c==="down"&&cur+4>=apps.length)return;
+  const step={left:-1,right:1,up:raster?-4:0,down:raster?4:0}[c];
+  if(step)select(cur+step);
+  if(c==="ok")location.href=apps[cur][1];
+  if(c==="home")select(0);
+}
+addEventListener("keydown",e=>{const c={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down",Enter:"ok"}[e.key];if(c){e.preventDefault();run(c)}});
+addEventListener("message",e=>{if(e.source===window&&e.data?.tx)run(e.data.tx)});
+let timer;
+function maus(){document.body.classList.remove("ruhe");clearTimeout(timer);timer=setTimeout(()=>document.body.classList.add("ruhe"),2000)}
+addEventListener("mousemove",maus);maus();
+select(0);
+</script></html>
